@@ -8,9 +8,10 @@
 ## 仓库错误
 有些镜像并非存在`hub.docker.com`  ,而是存在github的docker仓库，这是两个不同的仓库，如果开发者只上传到了github仓库。
 那么你拉取的时候又不去指明仓库，就肯定拉取不下来。
+- 举例来说，如果你要的镜像位于github仓库，那么你需要加上`ghcr.io` 这样的命名空间，如下图所示
+<img src="https://github.com/user-attachments/assets/73947b23-c4fa-4134-8061-92fb211dd654" width=30% height=30% />
 
 ## 平台架构错误
 - 镜像是分架构的，常见架构有`linux/amd64 (即x86-64平台)、linux/arm64(即arm64平台）、linux/arm/v7(就是arm32）` 三类。
 - 如果你硬要拉取一个作者没有开发过的平台，也一定会报错的。
-- 举例来说，如果你要的镜像位于github仓库，那么你需要加上`ghcr.io` 这样的命名空间，如下图所示
-<img src="https://github.com/user-attachments/assets/73947b23-c4fa-4134-8061-92fb211dd654" width=30% height=30% />
+- 举例来说，你选择了32位arm架构的一个工作流，但是你要的这个镜像，人家作者没有开发过32位arm这个平台。因此一定会报错的。
